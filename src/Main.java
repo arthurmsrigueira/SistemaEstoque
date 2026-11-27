@@ -45,7 +45,7 @@ public class Main {
                     buscarPorNome(estoque, in);
                     break;
                 case 5:
-                    System.out.println("Voce escolheu a opção 5");
+                    atualizarPreco(estoque, in);
                     break;
                 case 6:
                     System.out.println("Voce escolheu a opção 6");
@@ -98,12 +98,26 @@ public class Main {
         String nomeBuscado = in.nextLine();
         ArrayList<Produto> encontrados = estoque.buscarProdutosPorNome(nomeBuscado);
         if (encontrados.isEmpty()) {
-            System.out.println("Nenhum produto encontrado com esse nome");
+            System.out.println("Nenhum produto encontrado com esse nome! ");
             return;
         }
         for(int i = 0;i <encontrados.size();i++) {
             Produto produto = encontrados.get(i);
             System.out.println((i + 1) + "-" + produto.getNome());
+        }
+    }
+
+    public static void atualizarPreco(Estoque estoque, Scanner in) {
+        System.out.println("Digite o ID do produto para atualizar o preço: ");
+        int id = in.nextInt();
+        System.out.println("Digite o novo preço do produto selecionado: ");
+        double novoPreco = in.nextDouble();
+        Produto encontrado = estoque.buscarProdutoporId(id);
+        if (encontrado != null) {
+            estoque.AtualizarPrecoPorId(id, novoPreco);
+            System.out.println("Preço atualizado com sucesso! ");
+        } else {
+            System.out.println("Produto não encontrado! ");
         }
     }
 }
